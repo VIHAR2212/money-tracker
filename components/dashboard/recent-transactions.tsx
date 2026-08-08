@@ -60,7 +60,7 @@ export function RecentTransactions({
               </span>
               <button
                 onClick={() => onDelete(t.id)}
-                className="opacity-0 group-hover:opacity-100 transition p-1.5 rounded-full hover:bg-white/10 shrink-0"
+                className="opacity-40 active:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition p-2 -m-2 rounded-full hover:bg-white/10 shrink-0 touch-manipulation"
                 aria-label="Delete transaction"
               >
                 <Trash2 size={14} className="text-white/40" />
