@@ -9,6 +9,13 @@
     @apply bg-background text-white antialiased;
     font-feature-settings: "tnum" 1;
     font-variant-numeric: tabular-nums;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Keep form fields at 16px so iOS Safari doesn't auto-zoom on focus */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
   }
 }
 
