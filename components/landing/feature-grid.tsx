@@ -20,7 +20,7 @@ const features = [
   {
     icon: ShieldCheck,
     title: "Your data, your device",
-    desc: "Runs entirely in your browser to start — no account required.",
+    desc: "Your account and transactions live only in this browser — nothing leaves your device.",
   },
 ];
 

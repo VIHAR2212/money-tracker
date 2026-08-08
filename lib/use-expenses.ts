@@ -2,35 +2,33 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Transaction } from "./types";
-import { seedTransactions } from "./mock-data";
+import { transactionsKeyFor } from "./auth";
 
-const STORAGE_KEY = "money-tracker:transactions";
-
-export function useExpenses() {
+export function useExpenses(userEmail: string | null) {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    if (!userEmail) {
+      setTransactions([]);
+      setLoaded(false);
+      return;
+    }
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        setTransactions(JSON.parse(raw));
-      } else {
-        setTransactions(seedTransactions);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedTransactions));
-      }
+      const raw = localStorage.getItem(transactionsKeyFor(userEmail));
+      setTransactions(raw ? JSON.parse(raw) : []);
     } catch {
-      setTransactions(seedTransactions);
+      setTransactions([]);
     } finally {
       setLoaded(true);
     }
-  }, []);
+  }, [userEmail]);
 
   useEffect(() => {
-    if (loaded) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    if (loaded && userEmail) {
+      localStorage.setItem(transactionsKeyFor(userEmail), JSON.stringify(transactions));
     }
-  }, [transactions, loaded]);
+  }, [transactions, loaded, userEmail]);
 
   const addTransaction = useCallback((t: Omit<Transaction, "id">) => {
     setTransactions((prev) => [{ ...t, id: crypto.randomUUID() }, ...prev]);

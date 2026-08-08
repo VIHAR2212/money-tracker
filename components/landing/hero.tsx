@@ -34,19 +34,13 @@ export function Hero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
-        className="mt-8 flex items-center justify-center gap-4"
+        className="mt-8 flex items-center justify-center"
       >
         <Link
           href="/dashboard"
           className="flex items-center gap-2 rounded-full bg-accent text-black font-medium px-6 py-3.5 shadow-glow hover:brightness-110 transition"
         >
           Start Tracking <ArrowRight size={16} />
-        </Link>
-        <Link
-          href="/dashboard"
-          className="glass glass-hover rounded-full px-6 py-3.5 font-medium"
-        >
-          Live Demo
         </Link>
       </motion.div>
     </section>
