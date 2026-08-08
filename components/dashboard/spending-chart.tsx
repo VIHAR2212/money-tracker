@@ -21,7 +21,7 @@ export function SpendingChart({ breakdown }: { breakdown: Record<string, number>
   }
 
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-col sm:flex-row items-center gap-4">
       <div className="h-52 w-52 shrink-0">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
@@ -48,7 +48,7 @@ export function SpendingChart({ breakdown }: { breakdown: Record<string, number>
           </PieChart>
         </ResponsiveContainer>
       </div>
-      <div className="space-y-2 flex-1 min-w-0">
+      <div className="space-y-2 w-full flex-1 min-w-0">
         {data.slice(0, 5).map((d) => (
           <div key={d.category} className="flex items-center justify-between text-sm">
             <span className="flex items-center gap-2 text-white/70 truncate">
