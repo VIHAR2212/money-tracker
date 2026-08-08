@@ -30,12 +30,12 @@ function StatCard({
     tone === "danger" ? "text-danger" : tone === "success" ? "text-success" : "";
 
   return (
-    <GlassCard className="flex flex-col gap-3">
+    <GlassCard className="flex flex-col gap-2 sm:gap-3 p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <span className="text-xs text-white/50">{label}</span>
         {icon}
       </div>
-      <span className={`text-2xl font-semibold ${toneClass}`}>
+      <span className={`text-lg sm:text-2xl font-semibold truncate ${toneClass}`}>
         {formatCurrency(Math.round(animated))}
       </span>
     </GlassCard>
@@ -65,12 +65,12 @@ export function SummaryCards({ today, month, balance, topCategory }: SummaryCard
         icon={<WalletIcon size={16} className="text-accent" />}
         tone="success"
       />
-      <GlassCard className="flex flex-col gap-3">
+      <GlassCard className="flex flex-col gap-2 sm:gap-3 p-4 sm:p-5">
         <div className="flex items-center justify-between">
           <span className="text-xs text-white/50">Top Category</span>
           <Trophy size={16} className="text-warning" />
         </div>
-        <span className="text-2xl font-semibold flex items-center gap-2">
+        <span className="text-lg sm:text-2xl font-semibold flex items-center gap-2 truncate">
           {meta ? (
             <>
               <meta.icon size={20} style={{ color: meta.color }} />
