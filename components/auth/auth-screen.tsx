@@ -4,9 +4,10 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { LogIn, UserPlus } from "lucide-react";
 import { GlassCard } from "@/components/ui/glass-card";
-import { signUp, logIn } from "@/lib/auth";
+import { useAuth } from "@/lib/use-auth";
 
-export function AuthScreen({ onAuthed }: { onAuthed: () => void }) {
+export function AuthScreen() {
+  const { signUp, logIn } = useAuth();
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,11 +20,11 @@ export function AuthScreen({ onAuthed }: { onAuthed: () => void }) {
     setSubmitting(true);
     const result = mode === "login" ? await logIn(email, password) : await signUp(email, password);
     setSubmitting(false);
-    if (result.ok) {
-      onAuthed();
-    } else {
+    if (!result.ok) {
       setError(result.error);
     }
+    // On success, onAuthStateChanged (in useAuth) picks up the new session
+    // automatically — no need to do anything else here.
   }
 
   return (
@@ -99,7 +100,7 @@ export function AuthScreen({ onAuthed }: { onAuthed: () => void }) {
           </form>
 
           <p className="text-xs text-white/30 mt-5 text-center">
-            Stored only on this device/browser — there&apos;s no server behind this yet.
+            Your account and data are synced securely via Firebase.
           </p>
         </GlassCard>
       </motion.div>

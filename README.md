@@ -1,33 +1,44 @@
-# Money Tracker — Phase 1 (MVP)
+# Money Tracker — Phase 2 (Firebase backend)
 
-A premium, glassmorphic personal finance tracker. This phase ships a fully working, **local-first** app: add income/expenses, see today/month totals, wallet balance, top category, and a live spending breakdown — all persisted in the browser. No backend, no signup, works the moment it's deployed.
+Real accounts now. Email/password login via Firebase Auth, and transactions synced live to Firestore per user — so your data follows you across devices/browsers instead of living in one browser's storage.
 
-## What's built
-- Landing page — glass nav, animated hero ("Track Every Rupee."), feature highlights
-- **Local login/signup** — email + password, hashed (SHA-256) before storage; each account's transactions are kept separate. New accounts start with zero transactions.
-- Dashboard — animated summary cards (Today, This Month, Wallet Balance, Top Category), quick-add modal (income or expense), recent transactions list, category pie chart with legend, log out
-- 20 expense categories + 6 income categories, each with its own icon and color
-- 5 wallets (Cash, UPI, Bank, Credit Card, Savings)
-- Dark glassmorphic design system in Tailwind (bg `#09090B`, glass cards, emerald `#10B981` accent) + Framer Motion micro-interactions
-- Fully responsive, mobile-first (safe-area padding, no iOS input zoom, always-tappable delete)
+## What changed from Phase 1
+- Local hashed-password login → **Firebase Authentication** (email/password)
+- localStorage transactions → **Firestore**, synced in real time, scoped per user
+- New signups start with zero transactions, same as before
+- Everything else (dashboard, categories, charts, design) is unchanged
 
-## What's deferred (next phases)
-The full spec is a multi-month product — this ships the core loop first so you have something real to use and react to. Suggested order:
-- **Phase 2** — real backend: Supabase/Postgres + Prisma, email + Google auth, multi-device sync, wallets that actually deduct
-- **Phase 3** — budgets, savings goals, recurring transactions, calendar view, deeper analytics (weekly/monthly trends, insights), notifications
-- **Phase 4** — OCR receipt scanning, voice entry, PDF/Excel/CSV export, PWA offline mode, PIN/biometric lock
-
-Say the word and we'll pick up with any of these next.
+## One-time Firebase setup
+1. Go to [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (or reuse an existing one).
+2. **Build → Authentication → Get started → Sign-in method → Email/Password → Enable.**
+3. **Build → Firestore Database → Create database** (start in production mode — the rules below lock it down properly, so "test mode" isn't needed).
+4. In **Project settings → General → Your apps**, click the web icon (`</>`) to register a web app. Copy the `firebaseConfig` values it gives you.
+5. In your Vercel project: **Settings → Environment Variables**, add each of these (values from step 4):
+   ```
+   NEXT_PUBLIC_FIREBASE_API_KEY
+   NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN
+   NEXT_PUBLIC_FIREBASE_PROJECT_ID
+   NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET
+   NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID
+   NEXT_PUBLIC_FIREBASE_APP_ID
+   ```
+   (`.env.local.example` in this repo lists the same names if you want to test locally first.)
+6. **Firestore Database → Rules**, paste in the contents of `firestore.rules` from this repo, and click **Publish**. This is what stops one user from reading another user's transactions — don't skip it.
+7. Redeploy on Vercel (or trigger a new deploy after adding the env vars — existing deploys don't pick up new env vars automatically).
 
 ## Deploy (GitHub web editor + Vercel)
-1. In your repo, use **Add file → Create new file** for each file below, typing the exact path shown (e.g. `components/dashboard/dashboard-shell.tsx`), then paste its contents and commit.
-2. Connect the repo to Vercel (or push to an already-connected repo) — it auto-detects Next.js and runs `npm install` + `npm run build`. **No environment variables needed** for this phase.
-3. That's it — every push redeploys automatically.
+1. Create each file below at the matching path in your repo via **Add file → Create new file**, paste, commit. Delete `lib/auth.ts` if it still exists from Phase 1 — it's replaced by Firebase and no longer used.
+2. Complete the Firebase setup above (steps 5-6 especially — the app won't work without env vars, and won't be *safe* without the security rules).
+3. Push — Vercel rebuilds automatically.
 
 ## Notes
-- **Login is local-only, not real auth.** Accounts and passwords live in this browser's storage — there's no server, so this only distinguishes users on the *same device*. Log in on another phone or clear browser data and that account is gone. It also means anyone with access to this browser's devtools could technically read the stored data. This is fine for solo personal use; if you ever want real accounts (recoverable, synced across devices, actually private), that's Phase 2 (Supabase/Postgres + real auth).
-- Fonts load via a Google Fonts `@import` in `globals.css` (no build-time dependency) — easy to swap to `next/font` later for slightly better performance.
-- Next.js is pinned to `15.5.22`, the latest stable 15.x release — it patches the critical CVE present in earlier 15.x builds. A few *transitive* advisories remain in build-only tooling bundled inside Next itself (a bundled PostCSS copy, and `sharp` for image optimization, which this phase doesn't use) — clearing those fully means upgrading to Next 16, which is a bigger jump than this phase called for.
+- Firestore's free tier (Spark plan) comfortably covers personal use — 50K reads / 20K writes per day.
+- The security rules file only protects the `users/{uid}/transactions` path used here. If you add more collections later (budgets, goals, etc. in Phase 3), each needs its own rule.
+- Fonts load via a Google Fonts `@import` in `globals.css` (no build-time dependency).
+- Next.js is pinned to `15.5.22`, the latest stable 15.x release, patching the critical CVE present in earlier 15.x builds.
+
+## What's still deferred (Phase 3+)
+Budgets, savings goals, recurring transactions, calendar view, deeper analytics/insights, notifications, OCR receipt scanning, voice entry, PDF/Excel/CSV export, PWA offline mode, PIN/biometric lock.
 
 ## Stack
-Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Recharts · React Hook Form + Zod · Lucide Icons
+Next.js 15 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Recharts · React Hook Form + Zod · Firebase (Auth + Firestore) · Lucide Icons

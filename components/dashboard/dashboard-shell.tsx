@@ -20,8 +20,10 @@ import { SpendingChart } from "./spending-chart";
 import { AddTransactionModal } from "./add-transaction-modal";
 
 export function DashboardShell() {
-  const { user, checked, refresh, logOut } = useAuth();
-  const { transactions, addTransaction, removeTransaction, loaded } = useExpenses(user);
+  const { user, checked, logOut } = useAuth();
+  const { transactions, addTransaction, removeTransaction, loaded } = useExpenses(
+    user?.uid ?? null
+  );
   const [modalOpen, setModalOpen] = useState(false);
 
   const stats = useMemo(
@@ -40,7 +42,7 @@ export function DashboardShell() {
   }
 
   if (!user) {
-    return <AuthScreen onAuthed={refresh} />;
+    return <AuthScreen />;
   }
 
   return (
@@ -48,8 +50,8 @@ export function DashboardShell() {
       <header className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-semibold">Your dashboard</h1>
-          <p className="text-white/50 text-sm mt-1">
-            Here&apos;s where your money went, {user}.
+          <p className="text-white/50 text-sm mt-1 truncate max-w-[60vw]">
+            Here&apos;s where your money went, {user.email}.
           </p>
         </div>
         <div className="flex items-center gap-2">
