@@ -1,4 +1,4 @@
-# Money Tracker — Phase 2 (Firebase backend)
+# Money Tracker — Phase (Firebase backend)
 
 Real accounts now. Email/password login via Firebase Auth, and transactions synced live to Firestore per user — so your data follows you across devices/browsers instead of living in one browser's storage.
 
